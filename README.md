@@ -12,6 +12,18 @@ Unit for Logic Pro and GarageBand.
 
 ![Tunedrop](docs/screenshot.png)
 
+## Why Tunedrop
+
+- **Low CPU use.** A note takes about 0.16 % of one CPU core, eight held
+  notes with loops and WIDE about 0.9 %, and an idle Tunedrop next to nothing
+  (0.06 %). Pitch detection and auto loop run once, when a sample is loaded
+  or changed, never while playing. Measured at 48 kHz with a 512-sample
+  buffer on one 2.3 GHz core.
+- **Every key in tune.** The pitch is measured to within 0.05 cents, and auto
+  loops are a whole number of pitch periods long, so they stay in tune on
+  every key.
+- **Projects keep their sound.** The sample is saved inside the project.
+
 ## Download
 
 **[Latest release](https://github.com/sabljaton/tunedrop/releases/latest)**
@@ -36,7 +48,10 @@ Every release lists its changes; all of them are in [CHANGELOG.md](CHANGELOG.md)
 - **ONE SHOT** mode: a short note plays the whole sample, even a whole song.
 - ADSR, mono/poly with legato and glide, pitch bend range up to ±24 semitones,
   vibrato with delay, normalize, transpose by octave or semitone.
-- **WIDE**: pseudo-stereo from a mono sample (Haas effect).
+- **WIDE**: pseudo-stereo from a mono sample (Haas effect), with the right
+  copy phase-inverted so it stays clean in mono.
+- **PAN**, a **PLUGIN OUTPUT** level for the whole plugin and **Ø** to invert
+  its phase.
 - A **file browser** inside the plugin window, and `<` `>` to step through the
   sample's folder.
 - The sample is **stored inside your project**, so the project opens even if
@@ -82,8 +97,9 @@ scan.
 | **MONO / POLY**, **LEGATO**, **LEGATO GLIDE** | Up to 32 voices in poly mode. In mono legato mode a new note glides to the new pitch (0–2000 ms) without restarting the sample |
 | **BEND DOWN / BEND UP** | Pitch wheel range, separately down and up, 0–24 semitones |
 | **VIBRATO** | **ON** switches it on. **DEPTH** 0–200 cents, **RATE** 0.1–15 Hz, **DELAY** 0–3000 ms after the note starts. Every new note starts the vibrato again, also a legato note in MONO mode |
-| **WIDE** | Pseudo-stereo: two copies of the sound, one hard left and one hard right, each delayed by **DELAY LEFT / DELAY RIGHT** (2–100 ms). The knob sets their level. Up to about 35 ms it sounds like width, above that like an echo. 0 % = off |
-| **GAIN / FINE** | Output level and fine tuning (±100 cents) |
+| **WIDE** | Pseudo-stereo (Haas effect). The knob (0–100 %) sets the level of two copies of the sound: one hard left, and one hard right with its phase inverted. **DELAY LEFT / DELAY RIGHT** delay each copy by 2–100 ms (Shift = fine). Thanks to the inverted right copy, even equal delays give width, and in mono the copies cancel out instead of colouring the sound. Up to about 35 ms it sounds like width, above that like an echo. 0 % = off |
+| **GAIN / FINE / PAN** | Level, fine tuning (±100 cents) and pan of the sample. PAN is a balance for stereo samples; double-click = centre |
+| **PLUGIN OUTPUT**, **Ø** | Level of the whole plugin (-48 to +12 dB). **Ø** inverts the phase of the whole output |
 
 Resize the window from its bottom-right corner; the size is saved with the
 project. The sustain pedal works.
@@ -107,8 +123,9 @@ Ko-fi: **https://ko-fi.com/tunedrop42**
 ## Licence
 
 Freeware, closed source. Tunedrop is free to use, also for commercial music;
-the sound you make with it is yours. A paid Pro edition with extra features may
-follow; the free features stay free. See [LICENSE](LICENSE) for the end-user
+the sound you make with it is yours. A paid edition, Tunedrop Pro, is planned:
+it adds layers (two more samples played with the main one, lined up in phase
+automatically). The free features stay free. See [LICENSE](LICENSE) for the end-user
 licence agreement and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the
 components it is built with.
 
