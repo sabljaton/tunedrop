@@ -76,12 +76,12 @@ scan.
 | **X-Fade** | Loop crossfade. Shift = 10x finer, Ctrl/Cmd = 100x finer. A value in ms can be typed in |
 | **SAMPLE Start / End** | Where the sample starts and stops. The loop always stays inside |
 | **AUTO LOOP** | Finds a loop exactly *N pitch periods* long, in tune on every key. With loop mode on, every newly loaded sample gets one automatically |
-| **NORMALIZE** | Raises the sample to -0.3 dBFS (the file is not changed) |
+| **NORMALIZE** | Raises the sample to -0.3 dBFS (the file is not changed). On by default |
 | **A D S R** | Envelope |
 | **ONE SHOT** | Releasing the key doesn't stop the sample: it plays to the end. Stopping the transport still stops it |
 | **MONO / POLY**, **LEGATO**, **LEGATO GLIDE** | Up to 32 voices in poly mode. In mono legato mode a new note glides to the new pitch (0–2000 ms) without restarting the sample |
 | **BEND DOWN / BEND UP** | Pitch wheel range, separately down and up, 0–24 semitones |
-| **VIBRATO** | **ON** switches it on. **DEPTH** 0–200 cents, **RATE** 0.1–15 Hz, **DELAY** 0–3000 ms after the note starts |
+| **VIBRATO** | **ON** switches it on. **DEPTH** 0–200 cents, **RATE** 0.1–15 Hz, **DELAY** 0–3000 ms after the note starts. Every new note starts the vibrato again, also a legato note in MONO mode |
 | **WIDE** | Pseudo-stereo: two copies of the sound, one hard left and one hard right, each delayed by **DELAY LEFT / DELAY RIGHT** (2–100 ms). The knob sets their level. Up to about 35 ms it sounds like width, above that like an echo. 0 % = off |
 | **GAIN / FINE** | Output level and fine tuning (±100 cents) |
 
