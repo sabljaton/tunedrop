@@ -55,7 +55,7 @@ in *Apps & features*.
 *System Settings → Privacy & Security → Open Anyway* (or right-click the
 `.pkg` → *Open*).
 
-**Studio One:** Tunedrop is under *Browser → Instruments → zivke → Tunedrop*.
+**Studio One:** Tunedrop is under *Browser → Instruments → sabljaton → Tunedrop*.
 If it doesn't show up, use *Options → Locations → VST Plug-Ins → Reset
 Blacklist* and restart Studio One. Other hosts find it after their next plugin
 scan.
