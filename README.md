@@ -102,7 +102,7 @@ Ko-fi: **https://ko-fi.com/tunedrop42**
 ## Credits
 
 - **Idea:** [sabljaton](https://www.instagram.com/sabljaton/), music producer. Tunedrop started as his idea.
-- **Development:** zivke.
+- **Development:** [zivke](https://github.com/zivke).
 
 ## Licence
 
