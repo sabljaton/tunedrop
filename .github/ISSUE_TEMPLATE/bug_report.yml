@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in Tunedrop doesn't work as it should
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tunedrop version
+      description: Shown in the About panel (the "i" button).
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: "Windows 11 x64 / macOS 15 on Apple Silicon"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: DAW and version
+      placeholder: "Studio One 7.1 / Fender Studio Pro 8 / Ableton Live 12"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. A short screen recording or the sample file helps.
+    validations:
+      required: true
