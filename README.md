@@ -113,7 +113,7 @@ repository holds the releases and this page.
 ## Support Tunedrop
 
 Tunedrop is free. If it is useful to you, please consider supporting it on
-Ko-fi: **https://ko-fi.com/tunedrop42**
+Ko-fi: **https://ko-fi.com/sabljaton**
 
 ## Credits
 
