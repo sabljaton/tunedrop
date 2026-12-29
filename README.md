@@ -14,14 +14,16 @@ Unit for Logic Pro and GarageBand.
 
 ## Why Tunedrop
 
-- **Low CPU use.** A note takes about 0.16 % of one CPU core, eight held
-  notes with loops and WIDE about 0.9 %, and an idle Tunedrop next to nothing
-  (0.06 %). Pitch detection and auto loop run once, when a sample is loaded
+- **Low CPU use.** A note takes about 0.5 % of one CPU core, eight held
+  notes with loops and WIDE about 3 %, and an idle Tunedrop next to nothing
+  (0.1 %). Pitch detection and auto loop run once, when a sample is loaded
   or changed, never while playing. Measured at 48 kHz with a 512-sample
-  buffer on one 2.3 GHz core.
-- **Every key in tune.** The pitch is measured to within 0.05 cents, and auto
-  loops are a whole number of pitch periods long, so they stay in tune on
-  every key.
+  buffer on one 2.8 GHz server core.
+- **Every key in tune.** The pitch of a steady note from about 30 Hz up is
+  measured to within 0.05 cents, and auto loops are a whole number of pitch
+  periods long, so they stay in tune on every key. A sound that glides (many
+  808s) has no single pitch: Tunedrop then takes its middle and tells you to
+  check it by ear.
 - **Projects keep their sound.** The sample is saved inside the project.
 
 ## Download
@@ -33,13 +35,24 @@ Unit for Logic Pro and GarageBand.
 | Windows 10/11, x64 | `Tunedrop-<version>-Setup.exe` | `C:\Program Files\Common Files\VST3\Tunedrop.vst3` |
 | macOS 10.13 or later, Apple Silicon and Intel | `Tunedrop-<version>-macOS.pkg` | `/Library/Audio/Plug-Ins/VST3/Tunedrop.vst3` and `/Library/Audio/Plug-Ins/Components/Tunedrop.component` (Audio Unit) |
 
+This is the only official download. Tunedrop is free: if a site asks for
+money, a login or a "crack" for it, or offers Tunedrop Pro (which is not
+available yet), it is not from us. The installers are not signed, so check that
+the file is the one we published: its SHA-256 must match `SHA256SUMS.txt` on the
+release page.
+
+```
+Windows (PowerShell):  Get-FileHash Tunedrop-<version>-Setup.exe
+macOS (Terminal):      shasum -a 256 Tunedrop-<version>-macOS.pkg
+```
+
 Every release lists its changes; all of them are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Features
 
-- **Pitch detection** accurate to under 0.05 cent, also for files with no pitch
-  information. The root note is shown in standard notation (A4 = 440 Hz) with
-  its MIDI number.
+- **Pitch detection** accurate to under 0.05 cent on steady notes, also for files
+  with no pitch information. The root note is shown in standard notation (A4 =
+  440 Hz) with its MIDI number, and you can type it in yourself.
 - **Auto loop** exactly a whole number of pitch periods long, so the loop is in
   tune on every key. Loops can be sustain or release loops, with an adjustable
   crossfade.
@@ -52,6 +65,7 @@ Every release lists its changes; all of them are in [CHANGELOG.md](CHANGELOG.md)
   copy phase-inverted so it stays clean in mono.
 - **PAN**, a **PLUGIN OUTPUT** level for the whole plugin and **Ø** to invert
   its phase.
+- **UNDO** for the last load, detection or auto loop.
 - A **file browser** inside the plugin window, and `<` `>` to step through the
   sample's folder.
 - The sample is **stored inside your project**, so the project opens even if
@@ -66,9 +80,11 @@ The installers show the licence agreement ([LICENSE](LICENSE)) first.
 SmartScreen asks first: *More info → Run anyway*. It registers an uninstaller
 in *Apps & features*.
 
-**macOS:** run the `.pkg`. If macOS blocks it the first time, open
-*System Settings → Privacy & Security → Open Anyway* (or right-click the
-`.pkg` → *Open*).
+**macOS:** run the `.pkg`. It is not notarized by Apple, so macOS blocks it the
+first time: close the message, then *System Settings → Privacy & Security → Open
+Anyway*. To uninstall, quit the DAW and delete `Tunedrop.vst3` and
+`Tunedrop.component` from the folders in the table above (in the Finder: *Go →
+Go to Folder...*).
 
 **Studio One:** Tunedrop is under *Browser → Instruments → sabljaton → Tunedrop*.
 If it doesn't show up, use *Options → Locations → VST Plug-Ins → Reset
@@ -81,8 +97,9 @@ scan.
 |---|---|
 | Drop a file on the window | Loads a WAV / AIFF / MP3 (from your DAW's browser, Explorer or Finder). **Load...** opens a file dialog |
 | **< name >** | Previous / next audio file in the current sample's folder (natural order, wraps around) |
+| **UNDO** | One step: undoes the last load, **Detect**, **AUTO LOOP** or typed root, and only what that action changed. Knobs and dragged markers are not part of it. Click again to redo |
 | **BROWSER** | File browser as a right-hand panel in the same window. Click a file to load it, ↑ ↓ step through files, double-click opens a folder, **UP** goes up. The menu has the sample's folder, Desktop, Documents, Music and the drives. Drives and files that come and go show up by themselves; **REFRESH** reads everything again. Saved with the project |
-| **Root** | Detected pitch (A4 = 440 Hz), offset in cents, Hz and the MIDI note number. DAWs name octaves differently (Studio One and Cubase call MIDI 60 "C3", others "C4"); the MIDI number is the same everywhere. **Detect** measures again |
+| **Root** | Detected pitch (A4 = 440 Hz), offset in cents, Hz and the MIDI note number. DAWs name octaves differently (Studio One and Cubase call MIDI 60 "C3", others "C4"); the MIDI number is the same everywhere. It also shows how far the sound was transposed, and says when no pitch was found (then it assumes C4, MIDI 60) or when the result is uncertain. **Double-click** the line to type the root yourself: a note with optional cents (`A2`, `C#3 +12`, where C4 = MIDI 60), a MIDI number (`45`) or a frequency (`110 Hz`). **Detect** measures again |
 | **-12 / -1 / +1 / +12** | Transpose the sound: **-12** = an octave lower, **+12** = an octave higher |
 | Waveform | Top: loop markers **S** / **E** and the yellow crossfade handle. Bottom: **[** **]** = sample start and end. All draggable. Mouse wheel zooms, dragging pans, double-click shows the whole sample |
 | **LOOP Mode** | *Off*: one-shot. *Sustain*: loops while the key is held, then plays on to the end. *Release*: keeps looping through the release |
@@ -90,7 +107,7 @@ scan.
 | **LOOP Start / End** | Drag (Shift = 10x finer, Ctrl/Cmd = 100x finer). The mouse wheel jumps to the next / previous zero crossing |
 | **X-Fade** | Loop crossfade. Shift = 10x finer, Ctrl/Cmd = 100x finer. A value in ms can be typed in |
 | **SAMPLE Start / End** | Where the sample starts and stops. The loop always stays inside |
-| **AUTO LOOP** | Finds a loop exactly *N pitch periods* long, in tune on every key. With loop mode on, every newly loaded sample gets one automatically |
+| **AUTO LOOP** | Finds a loop exactly *N pitch periods* long, in tune on every key. With loop mode on, every newly loaded sample gets one automatically, and so does a sample whose loop you haven't set yet when you turn the loop on |
 | **NORMALIZE** | Raises the sample to -0.3 dBFS (the file is not changed). On by default |
 | **A D S R** | Envelope |
 | **ONE SHOT** | Releasing the key doesn't stop the sample: it plays to the end. Stopping the transport still stops it |
@@ -102,7 +119,9 @@ scan.
 | **PLUGIN OUTPUT**, **Ø** | Level of the whole plugin (-48 to +12 dB). **Ø** inverts the phase of the whole output |
 
 Resize the window from its bottom-right corner; the size is saved with the
-project. The sustain pedal works.
+project. The sustain pedal works. The project also holds the sample file's name
+and folder, so whoever gets your project can see them; your user folder is
+written as `~`.
 
 ## Feedback and bugs
 
@@ -125,7 +144,9 @@ Ko-fi: **https://ko-fi.com/sabljaton**
 Freeware, closed source. Tunedrop is free to use, also for commercial music;
 the sound you make with it is yours. A paid edition, Tunedrop Pro, is planned:
 it adds layers (two more samples played with the main one, lined up in phase
-automatically). The free features stay free. See [LICENSE](LICENSE) for the end-user
+automatically), a volume line drawn over the waveform, nine effects and a
+sidechain. A licence key will unlock it in the same plugin. The free features
+stay free. See [LICENSE](LICENSE) for the end-user
 licence agreement and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the
 components it is built with.
 
